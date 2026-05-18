@@ -430,6 +430,12 @@ namespace ChroniclesoftheAbyssTower.ViewModels
         }
 
         [RelayCommand]
+        private async Task GoToAIOracleAsync()
+        {
+            await Shell.Current.GoToAsync(AppConstants.RouteAIOracle);
+        }
+
+        [RelayCommand]
         private async Task BackToMenuAsync()
         {
             var confirm = await Shell.Current.DisplayAlert(

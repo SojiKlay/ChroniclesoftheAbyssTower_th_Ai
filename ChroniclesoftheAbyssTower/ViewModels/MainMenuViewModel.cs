@@ -188,6 +188,18 @@ namespace ChroniclesoftheAbyssTower.ViewModels
         }
 
         [RelayCommand]
+        private async Task GoToAIOracleAsync()
+        {
+            if (!HasContinueGame)
+            {
+                await Shell.Current.DisplayAlert("ยังไม่มีตัวละคร", "กรุณาเริ่มเกมใหม่ก่อนใช้งาน AI Oracle", "ปิด");
+                return;
+            }
+
+            await Shell.Current.GoToAsync(AppConstants.RouteAIOracle);
+        }
+
+        [RelayCommand]
         private async Task GoToSaveLoadAsync()
         {
             await Shell.Current.GoToAsync(AppConstants.RouteSaveLoad);

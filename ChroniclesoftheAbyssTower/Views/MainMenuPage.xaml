@@ -94,6 +94,13 @@
                         Command="{Binding GoToBackupCommand}"
                         HeightRequest="48"/>
 
+                <!-- AI Oracle -->
+                <Button Text="AI Oracle วิเคราะห์การผจญภัย"
+                        Style="{StaticResource OutlineButton}"
+                        Command="{Binding GoToAIOracleCommand}"
+                        IsVisible="{Binding HasContinueGame}"
+                        HeightRequest="48"/>
+
                 <!-- Settings -->
                 <Button Text="ตั้งค่า"
                         Style="{StaticResource OutlineButton}"

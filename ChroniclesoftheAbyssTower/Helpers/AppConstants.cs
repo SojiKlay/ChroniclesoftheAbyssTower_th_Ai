@@ -40,6 +40,7 @@ namespace ChroniclesoftheAbyssTower.Helpers
         public const string RouteBackup = "backup";
         public const string RouteSettings = "settings";
         public const string RouteEnding = "ending";
+        public const string RouteAIOracle = "aiOracle";
 
         // ============== Backup ==============
         public const string BackupFolderName = "AbyssTowerBackups";

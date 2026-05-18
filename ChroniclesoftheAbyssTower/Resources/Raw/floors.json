@@ -86,7 +86,7 @@
       },
       {
         "Text": "ดื่ม Health Potion ก่อนก้าวสู่เงา",
-        "ResultText": "ข้าฟื้น HP แล้วฟันเงาอย่างมั่นใจ\n(HP +20 -10 = +10, EXP +25)",
+        "ResultText": "ข้าฟื้นพลังชีวิตแล้วฟันเงาอย่างมั่นใจ\n(ฟื้นฟู +20 / บาดเจ็บ -10 / สุทธิ +10, EXP +25)",
         "HpDelta": 10,
         "ExpDelta": 25,
         "RequiresItem": "Health Potion",

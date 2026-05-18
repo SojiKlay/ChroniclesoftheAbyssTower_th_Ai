@@ -34,6 +34,7 @@ namespace ChroniclesoftheAbyssTower
             builder.Services.AddSingleton<InventoryService>();
             builder.Services.AddSingleton<JournalService>();
             builder.Services.AddSingleton<StoryService>();
+            builder.Services.AddSingleton<AIOracleService>();
 
             // Phase 6: Save / Load / Backup
             builder.Services.AddSingleton<SaveLoadService>();
@@ -66,6 +67,7 @@ namespace ChroniclesoftheAbyssTower
             builder.Services.AddTransient<InventoryViewModel>();
             builder.Services.AddTransient<JournalViewModel>();
             builder.Services.AddTransient<JournalEditorViewModel>();
+            builder.Services.AddTransient<AIOracleViewModel>();
 
             // Phase 6: Save/Load + Backup ViewModels
             builder.Services.AddTransient<SaveLoadViewModel>();
@@ -96,6 +98,7 @@ namespace ChroniclesoftheAbyssTower
             builder.Services.AddTransient<InventoryPage>();
             builder.Services.AddTransient<JournalPage>();
             builder.Services.AddTransient<JournalEditorPage>();
+            builder.Services.AddTransient<AIOraclePage>();
 
             // Phase 6: Save/Load + Backup Pages
             builder.Services.AddTransient<SaveLoadPage>();

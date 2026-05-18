@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ChroniclesoftheAbyssTower.ViewModels"
+             x:Class="ChroniclesoftheAbyssTower.Views.AIOraclePage"
+             x:DataType="vm:AIOracleViewModel"
+             Title="คำทำนาย AI"
+             Background="{StaticResource AbyssBackgroundGradient}">
+
+    <ScrollView>
+        <Grid Padding="20,16,20,24" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="16">
+
+            <Button Grid.Row="0"
+                    Text="กลับ"
+                    Command="{Binding BackCommand}"
+                    Style="{StaticResource ChipButton}"
+                    WidthRequest="72"
+                    HeightRequest="34"
+                    Padding="8,0"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center"/>
+
+            <VerticalStackLayout Grid.Row="1" Spacing="4" HorizontalOptions="Center" Margin="0,8,0,8">
+                <Label Text="คำทำนายแห่งหอคอย"
+                       Style="{StaticResource AbyssSectionHeader}"
+                       FontSize="22"
+                       HorizontalOptions="Center"/>
+                <Label Text="วิเคราะห์ด้วย Gemini API จากข้อมูลผู้เล่นจริง"
+                       Style="{StaticResource AbyssCaption}"
+                       HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+            <Border Grid.Row="2" Style="{StaticResource AbyssCard}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="รหัส Gemini API Key"
+                           Style="{StaticResource AbyssSectionHeader}"
+                           FontSize="16"/>
+
+                    <Entry Text="{Binding ApiKey}"
+                           Placeholder="AIza..."
+                           IsPassword="True"
+                           TextColor="{StaticResource TextPrimary}"
+                           PlaceholderColor="{StaticResource TextMuted}"
+                           BackgroundColor="#22142F"/>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource AbyssBorder}"/>
+
+                    <Label Text="ข้อมูลเกมปัจจุบัน"
+                           Style="{StaticResource AbyssSectionHeader}"
+                           FontSize="16"/>
+
+                    <Label Text="{Binding PlayerSummary}"
+                           Style="{StaticResource AbyssBody}"
+                           FontSize="13"/>
+
+                    <Label Text="ระบบจะวิเคราะห์จาก HP, ชั้นปัจจุบัน, ไอเทม และบันทึกที่ปลดล็อกแล้ว"
+                           Style="{StaticResource AbyssCaption}"
+                           FontSize="12"/>
+
+                    <Button Text="ขอคำทำนายจาก AI"
+                            Command="{Binding AskOracleCommand}"
+                            IsEnabled="{Binding IsNotBusy}"
+                            Style="{StaticResource GoldButton}"
+                            HeightRequest="48"/>
+
+                    <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                       IsVisible="{Binding IsBusy}"
+                                       Color="{StaticResource AbyssGold}"/>
+
+                    <Label Text="{Binding ErrorMessage}"
+                           IsVisible="{Binding HasError}"
+                           TextColor="{StaticResource DangerColor}"
+                           FontSize="13"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="3"
+                    Style="{StaticResource AbyssCardGlow}"
+                    IsVisible="{Binding HasAdvice}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="คำแนะนำล่าสุดจาก AI"
+                               Style="{StaticResource AbyssSectionHeader}"
+                               FontSize="16"/>
+                        <Label Grid.Column="1"
+                               Text="{Binding SavedAtText}"
+                               Style="{StaticResource AbyssCaption}"
+                               FontSize="11"/>
+                    </Grid>
+
+                    <Label Text="{Binding AdviceText}"
+                           Style="{StaticResource AbyssBody}"
+                           FontSize="14"
+                           LineHeight="1.4"/>
+                </VerticalStackLayout>
+            </Border>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>

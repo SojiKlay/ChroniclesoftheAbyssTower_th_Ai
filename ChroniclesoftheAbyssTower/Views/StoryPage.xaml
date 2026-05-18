@@ -19,7 +19,7 @@
             <Grid RowDefinitions="Auto,Auto" RowSpacing="4">
 
                 <!-- Row 1: Player + Floor + Quick Buttons -->
-                <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto,Auto">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto,Auto,Auto">
                     <VerticalStackLayout Grid.Column="0" Spacing="0">
                         <Label Text="{Binding PlayerName}"
                                TextColor="{StaticResource AbyssGold}"
@@ -39,8 +39,22 @@
                                VerticalOptions="Center"/>
                     </HorizontalStackLayout>
 
-                    <!-- Inventory Button -->
+                    <!-- AI Oracle Button -->
                     <Button Grid.Column="2"
+                            Text="AI"
+                            Command="{Binding GoToAIOracleCommand}"
+                            BackgroundColor="Transparent"
+                            TextColor="{StaticResource AbyssGold}"
+                            BorderWidth="0"
+                            Padding="6,2"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            MinimumWidthRequest="36"
+                            HeightRequest="36"
+                            VerticalOptions="Center"/>
+
+                    <!-- Inventory Button -->
+                    <Button Grid.Column="3"
                             Text="🎒"
                             Command="{Binding GoToInventoryCommand}"
                             BackgroundColor="Transparent"
@@ -52,7 +66,7 @@
                             VerticalOptions="Center"/>
 
                     <!-- Journal Button -->
-                    <Button Grid.Column="3"
+                    <Button Grid.Column="4"
                             Text="📖"
                             Command="{Binding GoToJournalCommand}"
                             BackgroundColor="Transparent"
@@ -64,7 +78,7 @@
                             VerticalOptions="Center"/>
 
                     <!-- Menu Button -->
-                    <Button Grid.Column="4"
+                    <Button Grid.Column="5"
                             Text="≡"
                             Command="{Binding BackToMenuCommand}"
                             BackgroundColor="Transparent"

@@ -48,6 +48,7 @@ namespace ChroniclesoftheAbyssTower.Services
                 await _connection.CreateTableAsync<Journal>();
                 await _connection.CreateTableAsync<SaveData>();
                 await _connection.CreateTableAsync<StoryProgress>();
+                await _connection.CreateTableAsync<AIOracleAdvice>();
 
                 _isInitialized = true;
             }

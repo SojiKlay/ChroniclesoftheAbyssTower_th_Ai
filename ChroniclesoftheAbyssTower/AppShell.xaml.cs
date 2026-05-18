@@ -65,6 +65,7 @@ namespace ChroniclesoftheAbyssTower
             Routing.RegisterRoute(AppConstants.RouteInventory, typeof(InventoryPage));
             Routing.RegisterRoute(AppConstants.RouteJournal, typeof(JournalPage));
             Routing.RegisterRoute(AppConstants.RouteJournalEditor, typeof(JournalEditorPage));
+            Routing.RegisterRoute(AppConstants.RouteAIOracle, typeof(AIOraclePage));
 
             // Phase 6
             Routing.RegisterRoute(AppConstants.RouteSaveLoad, typeof(SaveLoadPage));
